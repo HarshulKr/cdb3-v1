@@ -2,20 +2,42 @@ import React, { useState } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import FAQs from './pages/FAQs';
 import { X, Wrench } from 'lucide-react';
 import Button from './components/ui/Button';
 
 export function App() {
   const [placeholderFeature, setPlaceholderFeature] = useState(null);
+  const [currentPage, setCurrentPage] = useState('home');
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'about':
+        return <About />;
+      case 'contact':
+        return <Contact />;
+      case 'faqs':
+        return <FAQs />;
+      case 'home':
+      default:
+        return <Home onShowPlaceholder={(name) => setPlaceholderFeature(name)} />;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-cream dark:bg-zinc-950 flex flex-col justify-between transition-colors duration-300">
       {/* Persistent floating pill header */}
-      <Navbar onShowPlaceholder={(name) => setPlaceholderFeature(name)} />
+      <Navbar 
+        currentPage={currentPage} 
+        onNavigate={setCurrentPage} 
+        onShowPlaceholder={(name) => setPlaceholderFeature(name)} 
+      />
 
       {/* Main scrolling viewport page container */}
       <main className="flex-grow">
-        <Home onShowPlaceholder={(name) => setPlaceholderFeature(name)} />
+        {renderPage()}
       </main>
 
       {/* Persistent CoSyLab branding footer */}

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 import useTheme from '../../hooks/useTheme';
 
-export function Navbar({ onShowPlaceholder }) {
+export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
   const { toggleTheme, isDark } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,16 +30,83 @@ export function Navbar({ onShowPlaceholder }) {
     { label: 'FAQs', href: '#faqs' }
   ];
 
+  const isActive = (item) => {
+    const labelLower = item.label.toLowerCase();
+    if (labelLower === 'about') return currentPage === 'about';
+    if (labelLower === 'contact') return currentPage === 'contact';
+    if (labelLower === 'faqs') return currentPage === 'faqs';
+    if (labelLower === 'home') return currentPage === 'home';
+    return false;
+  };
+
   const handleLinkClick = (e, item) => {
-    if (item.label === 'Home') {
+    const labelLower = item.label.toLowerCase();
+    
+    if (labelLower === 'about') {
+      e.preventDefault();
+      onNavigate('about');
       setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    e.preventDefault();
-    if (onShowPlaceholder) {
-      onShowPlaceholder(item.label);
+    
+    if (labelLower === 'contact') {
+      e.preventDefault();
+      onNavigate('contact');
+      setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-    setIsOpen(false);
+
+    if (labelLower === 'faqs') {
+      e.preventDefault();
+      onNavigate('faqs');
+      setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (item.label === 'Home') {
+      e.preventDefault();
+      onNavigate('home');
+      setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // If we're not on home and clicked a home anchor
+    if (currentPage !== 'home') {
+      e.preventDefault();
+      onNavigate('home');
+      setIsOpen(false);
+      setTimeout(() => {
+        const targetId = item.href.substring(1);
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          if (onShowPlaceholder) {
+            onShowPlaceholder(item.label);
+          }
+        }
+      }, 150);
+      return;
+    }
+
+    // Already on home page
+    const targetId = item.href.substring(1);
+    const element = document.getElementById(targetId);
+    if (element) {
+      e.preventDefault();
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsOpen(false);
+    } else {
+      e.preventDefault();
+      if (onShowPlaceholder) {
+        onShowPlaceholder(item.label);
+      }
+      setIsOpen(false);
+    }
   };
 
   return (
@@ -52,7 +119,15 @@ export function Navbar({ onShowPlaceholder }) {
         `}
       >
         {/* Left: Brand Logo & Title */}
-        <a href="#" className="flex items-center gap-2 outline-none select-none shrink-0">
+        <a 
+          href="#" 
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="flex items-center gap-2 outline-none select-none shrink-0"
+        >
           <img src="/logo.png" alt="CocktailDB Logo" className="w-8 h-8 object-contain" />
           <span className="font-extrabold text-base md:text-lg tracking-tight text-ink dark:text-zinc-100">
             CocktailDB
@@ -63,16 +138,23 @@ export function Navbar({ onShowPlaceholder }) {
         <div className="flex items-center gap-6 xl:gap-8">
           {/* Desktop Menu Items */}
           <div className="hidden lg:flex items-center gap-6 xl:gap-8">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item)}
-                className="text-xs font-semibold text-ink-muted hover:text-ink dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors duration-200 select-none whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const active = isActive(item);
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item)}
+                  className={`text-xs font-semibold transition-colors duration-200 select-none whitespace-nowrap
+                    ${active 
+                      ? 'text-accent-coral dark:text-accent-coral font-bold' 
+                      : 'text-ink-muted hover:text-ink dark:text-zinc-400 dark:hover:text-zinc-200'}
+                  `}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
 
           {/* Theme Toggle & Mobile Trigger */}
@@ -102,16 +184,23 @@ export function Navbar({ onShowPlaceholder }) {
       {isOpen && (
         <div className="fixed inset-0 z-40 bg-cream/95 dark:bg-zinc-950/95 backdrop-blur-md flex flex-col pt-24 px-6 animate-fade-in lg:hidden">
           <div className="flex flex-col gap-1 overflow-y-auto max-h-[70vh] py-4">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item)}
-                className="w-full px-5 py-3 rounded-2xl text-sm font-bold text-ink hover:bg-white/50 dark:text-zinc-300 dark:hover:bg-zinc-900/60 transition-all duration-200"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const active = isActive(item);
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item)}
+                  className={`w-full px-5 py-3 rounded-2xl text-sm font-bold transition-all duration-200
+                    ${active 
+                      ? 'bg-accent-coral/10 text-accent-coral' 
+                      : 'text-ink hover:bg-white/50 dark:text-zinc-300 dark:hover:bg-zinc-900/60'}
+                  `}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
