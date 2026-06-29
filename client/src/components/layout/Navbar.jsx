@@ -1,0 +1,122 @@
+import React, { useState, useEffect } from 'react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
+import useTheme from '../../hooks/useTheme';
+
+export function Navbar({ onShowPlaceholder }) {
+  const { toggleTheme, isDark } = useTheme();
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navItems = [
+    { label: 'Home', href: '#' },
+    { label: 'cocktails', href: '#cocktails' },
+    { label: 'ingredients', href: '#search-curation' },
+    { label: 'Flavour compounds', href: '#flavour' },
+    { label: 'Paring explorer', href: '#pairing' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
+    { label: 'FAQs', href: '#faqs' }
+  ];
+
+  const handleLinkClick = (e, item) => {
+    if (item.label === 'Home') {
+      setIsOpen(false);
+      return;
+    }
+    e.preventDefault();
+    if (onShowPlaceholder) {
+      onShowPlaceholder(item.label);
+    }
+    setIsOpen(false);
+  };
+
+  return (
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 w-full flex items-center justify-between px-6 md:px-12 py-3 transition-all duration-300 backdrop-blur-md border-b
+          ${isScrolled
+            ? 'bg-white/90 border-zinc-200 dark:bg-zinc-950/90 dark:border-zinc-800/80 shadow-md'
+            : 'bg-white/40 border-zinc-200/20 dark:bg-black/30 dark:border-zinc-900/10'}
+        `}
+      >
+        {/* Left: Brand Logo & Title */}
+        <a href="#" className="flex items-center gap-2 outline-none select-none shrink-0">
+          <img src="/logo.png" alt="CocktailDB Logo" className="w-8 h-8 object-contain" />
+          <span className="font-extrabold text-base md:text-lg tracking-tight text-ink dark:text-zinc-100">
+            CocktailDB
+          </span>
+        </a>
+
+        {/* Right: Desktop Menu Items & Actions */}
+        <div className="flex items-center gap-6 xl:gap-8">
+          {/* Desktop Menu Items */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item)}
+                className="text-xs font-semibold text-ink-muted hover:text-ink dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors duration-200 select-none whitespace-nowrap"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Theme Toggle & Mobile Trigger */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-ink dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all duration-300 focus:outline-none"
+              aria-label="Toggle light and dark theme"
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-ink dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all duration-300 focus:outline-none"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
+      {isOpen && (
+        <div className="fixed inset-0 z-40 bg-cream/95 dark:bg-zinc-950/95 backdrop-blur-md flex flex-col pt-24 px-6 animate-fade-in lg:hidden">
+          <div className="flex flex-col gap-1 overflow-y-auto max-h-[70vh] py-4">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item)}
+                className="w-full px-5 py-3 rounded-2xl text-sm font-bold text-ink hover:bg-white/50 dark:text-zinc-300 dark:hover:bg-zinc-900/60 transition-all duration-200"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default Navbar;
