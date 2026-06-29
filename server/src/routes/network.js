@@ -50,6 +50,9 @@ router.get('/cocktail/:id', async (req, res, next) => {
       } else if (data && typeof data === 'object') {
         relatedList = data.payload || data.results || data.data || [];
       }
+      if (!Array.isArray(relatedList)) {
+        relatedList = [];
+      }
 
       relatedList.forEach(item => {
         const rId = item.Cocktail_ID || item.id;
@@ -72,6 +75,9 @@ router.get('/cocktail/:id', async (req, res, next) => {
         ingredientList = data;
       } else if (data && typeof data === 'object') {
         ingredientList = data.payload || data.results || data.data || [];
+      }
+      if (!Array.isArray(ingredientList)) {
+        ingredientList = [];
       }
 
       ingredientList.forEach(item => {
@@ -121,6 +127,10 @@ router.get('/ingredient/:name', async (req, res, next) => {
       } else if (searchData && typeof searchData === 'object') {
         subsList = searchData.payload || searchData.results || searchData.data || [];
       }
+    }
+
+    if (!Array.isArray(subsList)) {
+      subsList = [];
     }
 
     const nodes = [

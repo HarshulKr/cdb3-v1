@@ -19,6 +19,7 @@ export function SearchCuration({ onShowPlaceholder }) {
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
+  const [searched, setSearched] = useState(false);
 
   // Tab 1: Title Search States
   const [titleQuery, setTitleQuery] = useState('');
@@ -116,6 +117,7 @@ export function SearchCuration({ onShowPlaceholder }) {
     setError(null);
     setResults([]);
     setCurrentPage(targetPage);
+    setSearched(true);
 
     try {
       let data = [];
@@ -169,6 +171,7 @@ export function SearchCuration({ onShowPlaceholder }) {
     setResults([]);
     setCurrentPage(1);
     setHasMore(false);
+    setSearched(true);
 
     try {
       const range = nutritionRanges[rangeKey];
@@ -237,6 +240,7 @@ export function SearchCuration({ onShowPlaceholder }) {
             setActiveTab(tab);
             setResults([]);
             setError(null);
+            setSearched(false);
           }}
           className="mb-6"
         />
@@ -253,6 +257,7 @@ export function SearchCuration({ onShowPlaceholder }) {
                   onChange={(e) => {
                     setTitleQuery(e.target.value);
                     setShowSuggestions(true);
+                    setSearched(false);
                   }}
                   onFocus={() => setShowSuggestions(true)}
                   onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
@@ -574,7 +579,7 @@ export function SearchCuration({ onShowPlaceholder }) {
           </div>
         )}
 
-        {!loading && !error && results.length === 0 && titleQuery && (
+        {!loading && !error && results.length === 0 && searched && (
           <div className="animate-fade-in">
             <EmptyState />
           </div>
