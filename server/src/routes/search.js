@@ -55,11 +55,54 @@ router.post('/ingredients', async (req, res, next) => {
 
 // GET /api/cocktails/search/flavour-compound?q=
 router.get('/flavour-compound', async (req, res, next) => {
-  // STUB ONLY: Return 501 to enable a friendly "coming soon" state in the frontend
-  return res.status(501).json({
-    success: false,
-    error: 'Flavour compound search is coming soon'
-  });
+  try {
+    const q = req.query.q || '';
+    if (!q.trim()) {
+      return res.json([]);
+    }
+
+    // 1. Search for matching flavor molecules to get pubchem_id
+    const searchData = await cocktaildbClient.get('/cocktailRecipe-search/flavors', {
+      params: {
+        'molecule-name': q,
+        page: 1,
+        page_size: 5
+      }
+    });
+
+    let molecules = [];
+    if (searchData && typeof searchData === 'object') {
+      molecules = searchData.payload || searchData.results || searchData.data || [];
+    }
+    if (!Array.isArray(molecules) || molecules.length === 0) {
+      return res.json([]);
+    }
+
+    // Pick the first matching molecule
+    const firstMolecule = molecules[0];
+    const pubchemId = firstMolecule.pubchem_id;
+    if (!pubchemId) {
+      return res.json([]);
+    }
+
+    // 2. Fetch cocktails for this molecule
+    const page = parseInt(req.query.page, 10) || 1;
+    const cocktailsData = await cocktaildbClient.get(`/cocktailRecipe-search/flavors/${pubchemId}/cocktails`, {
+      params: {
+        page,
+        page_size: 10
+      }
+    });
+
+    let list = [];
+    if (cocktailsData && typeof cocktailsData === 'object') {
+      list = cocktailsData.payload || cocktailsData.results || cocktailsData.data || [];
+    }
+
+    return res.json(list);
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;

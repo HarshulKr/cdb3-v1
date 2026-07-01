@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import FAQs from './pages/FAQs';
+import Ingredients from './pages/Ingredients';
 import { X, Wrench } from 'lucide-react';
 import Button from './components/ui/Button';
 
@@ -20,6 +21,8 @@ export function App() {
         return <Contact />;
       case 'faqs':
         return <FAQs />;
+      case 'ingredients':
+        return <Ingredients onShowPlaceholder={(name) => setPlaceholderFeature(name)} />;
       case 'home':
       default:
         return <Home onShowPlaceholder={(name) => setPlaceholderFeature(name)} />;

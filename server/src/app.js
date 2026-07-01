@@ -9,6 +9,7 @@ import nutritionRouter from './routes/nutrition.js';
 import networkRouter from './routes/network.js';
 import imagesRouter from './routes/images.js';
 import metaRouter from './routes/meta.js';
+import ingredientsRouter from './routes/ingredients.js';
 
 const app = express();
 
@@ -50,6 +51,9 @@ app.use('/api/images', imagesRouter);
 
 // 8. Meta routing (/api/features)
 app.use('/api', metaRouter);
+
+// 10. Ingredients routing (/api/ingredients/frequency, /api/ingredients/search)
+app.use('/api/ingredients', ingredientsRouter);
 
 // 9. Nutrition range metadata routing (/api/meta/nutrition-ranges -> metaRouter's /nutrition-ranges)
 app.use('/api/meta/nutrition-ranges', (req, res, next) => {

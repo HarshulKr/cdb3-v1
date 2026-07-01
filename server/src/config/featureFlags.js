@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 let features = {
-  flavourCompoundSearch: false, // Set to false by default as it is not built upstream yet
+  flavourCompoundSearch: true, // Enabled as documented in new API collection
   nutritionSearch: true,
   ingredientSearch: true,
   pairingExplorer: true,

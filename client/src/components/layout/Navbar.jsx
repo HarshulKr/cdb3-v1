@@ -22,7 +22,7 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
   const navItems = [
     { label: 'Home', href: '#' },
     { label: 'cocktails', href: '#cocktails' },
-    { label: 'ingredients', href: '#search-curation' },
+    { label: 'Ingredients', href: '#ingredients' },
     { label: 'Flavour compounds', href: '#flavour' },
     { label: 'Paring explorer', href: '#pairing' },
     { label: 'About', href: '#about' },
@@ -35,6 +35,7 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
     if (labelLower === 'about') return currentPage === 'about';
     if (labelLower === 'contact') return currentPage === 'contact';
     if (labelLower === 'faqs') return currentPage === 'faqs';
+    if (labelLower === 'ingredients') return currentPage === 'ingredients';
     if (labelLower === 'home') return currentPage === 'home';
     return false;
   };
@@ -61,6 +62,14 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
     if (labelLower === 'faqs') {
       e.preventDefault();
       onNavigate('faqs');
+      setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (labelLower === 'ingredients') {
+      e.preventDefault();
+      onNavigate('ingredients');
       setIsOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;

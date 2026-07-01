@@ -2,7 +2,16 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api
 
 export const apiClient = {
   async request(endpoint, options = {}) {
-    const url = `${BASE_URL}${endpoint}`;
+    const base = BASE_URL.startsWith('http') ? BASE_URL : `${window.location.origin}${BASE_URL}`;
+    const url = new URL(`${base}${endpoint}`);
+
+    if (options.params && typeof options.params === 'object') {
+      Object.entries(options.params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null && value !== '') {
+          url.searchParams.set(key, value);
+        }
+      });
+    }
     
     const headers = {
       'Content-Type': 'application/json',
@@ -14,12 +23,14 @@ export const apiClient = {
       headers
     };
 
+    delete config.params;
+
     if (options.body && typeof options.body === 'object') {
       config.body = JSON.stringify(options.body);
     }
 
     try {
-      const response = await fetch(url, config);
+      const response = await fetch(url.toString(), config);
       
       // If HTTP error response (e.g. 500, 501, 404)
       if (!response.ok) {
