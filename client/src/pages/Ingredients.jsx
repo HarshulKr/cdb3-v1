@@ -291,7 +291,7 @@ export function Ingredients({ onShowPlaceholder }) {
                     const wikiUrl = getWikiUrl(ing.Wikipedia_Link);
                     const ingredientName = ing.Ingredient || 'Ingredient';
                     const nameCapitalized = ingredientName.charAt(0).toUpperCase() + ingredientName.slice(1);
-                    const image = ing.Wikipedia_Img_Link || '/logo.png';
+                    const image = ing.Wikipedia_Img_Link || publicAsset('/ingredient_placeholder.jpg');
                     
                     return (
                       <GlassCard
@@ -307,7 +307,7 @@ export function Ingredients({ onShowPlaceholder }) {
                               loading="lazy"
                               className="w-full h-full object-cover"
                               onError={(e) => {
-                                e.target.src = '/logo.png';
+                                e.target.src = publicAsset('/ingredient_placeholder.jpg');
                               }}
                             />
                           </div>
@@ -426,7 +426,7 @@ export function Ingredients({ onShowPlaceholder }) {
                 const wikiUrl = getWikiUrl(ing.Wikipedia_Link);
                 const ingredientName = ing.Ingredient || 'Ingredient';
                 const nameCapitalized = ingredientName.charAt(0).toUpperCase() + ingredientName.slice(1);
-                const image = ing.Wikipedia_Img_Link || '/logo.png';
+                const image = ing.Wikipedia_Img_Link || publicAsset('/ingredient_placeholder.jpg');
                 
                 return (
                   <GlassCard
@@ -442,7 +442,7 @@ export function Ingredients({ onShowPlaceholder }) {
                           loading="lazy"
                           className="w-full h-full object-cover"
                           onError={(e) => {
-                            e.target.src = '/logo.png';
+                            e.target.src = publicAsset('/ingredient_placeholder.jpg');
                           }}
                         />
                       </div>
