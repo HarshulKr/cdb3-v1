@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Deployment Instructions: CocktailDB (cdb3)
 
 This repository contains the hardened, production-ready version of the CocktailDB application. It is structured as a unified monorepo containing a React + Vite frontend (`client`) and an Express.js Backend-for-Frontend (BFF) proxy (`server`).
@@ -60,3 +61,6 @@ This code has been audited and hardened with the following defenses:
 - **Redacted Errors:** Internal database error stack traces are redacted for 5xx responses in production to prevent upstream endpoint leakages.
 - **LRU Cache Limit:** The server in-memory caching is capped at a maximum of `500 entries` to prevent memory exhaustion.
 - **Optimized Assets:** Large background images are pre-compressed to WebP format, reducing asset payloads by over **96%**.
+=======
+# CocktailDB3_Frontend_2026
+>>>>>>> 59d5436ef9d847a74472102bebf46778718ed0e4
