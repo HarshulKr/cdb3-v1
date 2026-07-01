@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw, Search, SlidersHorizontal, Star } from 'lucide-react';
 import { apiClient, getImageUrl } from '../lib/apiClient';
+import { publicAsset } from '../lib/publicAsset';
 import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
 import Carousel from '../components/ui/Carousel';
@@ -210,7 +211,7 @@ export function Cocktails({ onViewCocktail }) {
       <section className="relative w-full min-h-[440px] h-[58vh] flex items-center overflow-hidden border-b border-zinc-200/20 dark:border-zinc-800/35">
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: "url('/cocktails_background.webp'), url('/cocktails_background.png')" }}
+          style={{ backgroundImage: `url('${publicAsset('/cocktails_background.webp')}'), url('${publicAsset('/cocktails_background.png')}')` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
 

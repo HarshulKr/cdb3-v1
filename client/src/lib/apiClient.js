@@ -1,7 +1,12 @@
-export const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || `${import.meta.env.BASE_URL}api`;
+
+const _logoFallback = () => {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : base + '/'}logo.png`;
+};
 
 export const getImageUrl = (imageId) => {
-  if (!imageId) return '/logo.png';
+  if (!imageId) return _logoFallback();
   return `${BASE_URL}/images/${imageId}`;
 };
 

@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import { ArrowLeft, Clock, Flame, ListChecks, Martini, Star, Users } from 'lucide-react';
 import { apiClient, getImageUrl } from '../lib/apiClient';
+import { publicAsset } from '../lib/publicAsset';
 import { useApi } from '../hooks/useApi';
 import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
@@ -148,7 +149,7 @@ export function CocktailDetail({ cocktailRef, onBack }) {
             alt={title}
             className="w-full h-full object-cover"
             onError={(event) => {
-              event.currentTarget.src = '/cocktails_background.webp';
+              event.currentTarget.src = publicAsset('/cocktails_background.webp');
             }}
           />
         </div>

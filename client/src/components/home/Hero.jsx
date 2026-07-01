@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '../ui/Button';
+import { publicAsset } from '../../lib/publicAsset';
 
 export function Hero({ onShowPlaceholder, onExploreCocktails }) {
   return (
@@ -7,7 +8,7 @@ export function Hero({ onShowPlaceholder, onExploreCocktails }) {
       {/* Full-bleed background image */}
       <div
         className="absolute inset-0 bg-cover bg-center scale-105 animate-pulse-slow"
-        style={{ backgroundImage: "url('/heropage.webp'), url('/heropage.jpg')" }}
+        style={{ backgroundImage: `url('${publicAsset('/heropage.webp')}'), url('${publicAsset('/heropage.jpg')}')` }}
       />
 
       {/* Scrim dark gradient overlay at the bottom-left */}
