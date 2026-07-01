@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const apiClient = {
   async request(endpoint, options = {}) {
@@ -22,6 +22,10 @@ export const apiClient = {
       ...options,
       headers
     };
+    
+    if (options.signal) {
+      config.signal = options.signal;
+    }
 
     delete config.params;
 

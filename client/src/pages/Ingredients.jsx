@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Search, Globe, ChevronLeft, ChevronRight, RefreshCw, FileText, ArrowRight, X } from 'lucide-react';
 import { apiClient } from '../lib/apiClient';
 import { useApi } from '../hooks/useApi';
@@ -34,6 +34,8 @@ export function Ingredients({ onShowPlaceholder }) {
   const [modalLoading, setModalLoading] = useState(false);
 
   const categories = ['All', 'Alcohol', 'Juice', 'Sweetener', 'Mixer'];
+  const searchAbortRef = useRef(null);
+  const modalAbortRef = useRef(null);
 
   // Fetch frequency ingredients for Carousel
   const fetchCarouselData = useCallback(async (pageToLoad) => {
@@ -81,6 +83,12 @@ export function Ingredients({ onShowPlaceholder }) {
 
   // Ingredient search executor
   const executeSearch = async (targetPage = 1, categoryOverride = selectedCategory) => {
+    if (searchAbortRef.current) {
+      searchAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    searchAbortRef.current = controller;
+
     setSearchLoading(true);
     setSearchError(null);
     setHasSearched(true);
@@ -93,8 +101,11 @@ export function Ingredients({ onShowPlaceholder }) {
           category: categoryOverride,
           page: targetPage,
           pageSize: 10
-        }
+        },
+        signal: controller.signal
       });
+
+      if (controller.signal.aborted) return;
 
       let list = [];
       if (Array.isArray(data)) {
@@ -106,12 +117,20 @@ export function Ingredients({ onShowPlaceholder }) {
         setSearchTotalResults(data.total_results || 0);
         setSearchTotalPages(data.total_pages || Math.max(1, Math.ceil((data.total_results || 0) / 10)));
       }
+      
+      if (!Array.isArray(list)) {
+        list = [];
+      }
+      
       setSearchResults(list);
     } catch (err) {
+      if (err.name === 'AbortError') return;
       setSearchError(err.message || 'An error occurred during ingredient search.');
       setSearchResults([]);
     } finally {
-      setSearchLoading(false);
+      if (!controller.signal.aborted) {
+        setSearchLoading(false);
+      }
     }
   };
 
@@ -123,6 +142,12 @@ export function Ingredients({ onShowPlaceholder }) {
 
   // Fetch cocktails containing ingredient for modal
   const viewCocktailsForIngredient = async (ingredient) => {
+    if (modalAbortRef.current) {
+      modalAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    modalAbortRef.current = controller;
+
     setActiveIngredient(ingredient);
     setModalLoading(true);
     setModalCocktails([]);
@@ -132,18 +157,31 @@ export function Ingredients({ onShowPlaceholder }) {
         used: [ingredient.Ingredient],
         notUsed: [],
         page: 1
+      }, {
+        signal: controller.signal
       });
+
+      if (controller.signal.aborted) return;
+
       let list = [];
       if (Array.isArray(data)) {
         list = data;
       } else if (data && typeof data === 'object') {
         list = data.payload || data.results || data.data || [];
       }
+
+      if (!Array.isArray(list)) {
+        list = [];
+      }
+
       setModalCocktails(list.slice(0, 10)); // Top 10 matches
     } catch (err) {
+      if (err.name === 'AbortError') return;
       console.error('Failed to load cocktails for ingredient:', err.message);
     } finally {
-      setModalLoading(false);
+      if (!controller.signal.aborted) {
+        setModalLoading(false);
+      }
     }
   };
 
@@ -159,7 +197,7 @@ export function Ingredients({ onShowPlaceholder }) {
       <section className="relative w-full h-[50vh] min-h-[360px] flex items-center justify-center select-none overflow-hidden border-b border-zinc-200/20 dark:border-zinc-800/35">
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: "url('/ingredients_background.png')" }}
+          style={{ backgroundImage: "url('/ingredients_background.webp')" }}
         />
         {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-black/65 backdrop-blur-xs" />

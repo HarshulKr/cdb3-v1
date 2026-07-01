@@ -1,4 +1,5 @@
 const cacheStore = new Map();
+const MAX_CACHE_ENTRIES = 500;
 
 /**
  * Express cache middleware.
@@ -19,11 +20,23 @@ export default function cache(durationSeconds) {
       return res.json(cached.data);
     }
 
+    // Clean up expired cache key if it was present
+    if (cached) {
+      cacheStore.delete(key);
+    }
+
     // Wrap res.json to capture response body
     const originalJson = res.json;
     res.json = function (body) {
       if (res.statusCode >= 200 && res.statusCode < 300) {
         const ttl = (durationSeconds || Number(process.env.CACHE_TTL_SECONDS) || 300) * 1000;
+        
+        // Evict oldest entry if at capacity
+        if (cacheStore.size >= MAX_CACHE_ENTRIES) {
+          const oldestKey = cacheStore.keys().next().value;
+          cacheStore.delete(oldestKey);
+        }
+
         cacheStore.set(key, {
           data: body,
           expiry: Date.now() + ttl

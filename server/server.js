@@ -1,16 +1,8 @@
-import dotenv from 'dotenv';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import app from './src/app.js';
 import { initFeatureFlags } from './src/config/featureFlags.js';
+import env from './src/config/env.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// Load dotenv from the parent folder (project root)
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
-
-const PORT = process.env.PORT || 4000;
+const PORT = env.PORT;
 
 // Initialize feature flags by checking upstream API version before launching the server
 try {
@@ -20,5 +12,5 @@ try {
 }
 
 app.listen(PORT, () => {
-  console.log(`BFF Server running on http://localhost:${PORT}`);
+  console.log(`BFF Server running on http://localhost:${PORT} in ${env.NODE_ENV} mode`);
 });

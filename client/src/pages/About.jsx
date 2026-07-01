@@ -86,7 +86,7 @@ export function About() {
             {/* Elegant glassmorphic background layer */}
             <div className="absolute inset-0 bg-gradient-to-tr from-accent-coral/10 via-transparent to-node-compound/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
             <img 
-              src="/heropage.jpg" 
+              src="/heropage.webp" 
               alt="Hands clinking red cocktails" 
               className="w-full h-[280px] sm:h-[340px] lg:h-[380px] object-cover transition-transform duration-700 group-hover:scale-105"
             />

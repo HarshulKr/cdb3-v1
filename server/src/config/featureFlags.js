@@ -1,4 +1,5 @@
 import axios from 'axios';
+import env from './env.js';
 
 let features = {
   flavourCompoundSearch: true, // Enabled as documented in new API collection
@@ -10,7 +11,7 @@ let features = {
 };
 
 export async function initFeatureFlags() {
-  const baseURL = process.env.COCKTAILDB_API_BASE_URL || 'http://192.168.1.92:7777/cocktaildb';
+  const baseURL = env.COCKTAILDB_API_BASE_URL;
   try {
     const response = await axios.get(`${baseURL}/cocktailRecipe-search/version`, { timeout: 3000 });
     const data = response.data;

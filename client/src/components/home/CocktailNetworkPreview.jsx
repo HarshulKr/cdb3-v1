@@ -24,9 +24,16 @@ export function CocktailNetworkPreview({ defaultCocktailId = '100003' }) {
   const linksRef = useRef([]);
   const draggedNodeRef = useRef(null);
   const mousePosRef = useRef({ x: 0, y: 0 });
+  const abortControllerRef = useRef(null);
 
   // 1. Fetch graph data based on tab and focal entity
   const fetchGraph = async (focalEntity = null) => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setLoading(true);
     setError(null);
     setSelectedNode(null);
@@ -44,12 +51,19 @@ export function CocktailNetworkPreview({ defaultCocktailId = '100003' }) {
         endpoint = `/network/flavour/${encodeURIComponent(name)}`;
       }
 
-      const data = await apiClient.get(endpoint);
+      const data = await apiClient.get(endpoint, {
+        signal: controller.signal
+      });
+
+      if (controller.signal.aborted) return;
+      
+      const rawNodes = data && Array.isArray(data.nodes) ? data.nodes : [];
+      const rawLinks = data && Array.isArray(data.links) ? data.links : [];
       
       // Initialize node coordinates randomly near center
       const width = 450;
       const height = 300;
-      const initializedNodes = (data.nodes || []).map((node, index) => {
+      const initializedNodes = rawNodes.map((node, index) => {
         // Center the focal node (first node)
         const isFocal = index === 0;
         return {
@@ -63,20 +77,23 @@ export function CocktailNetworkPreview({ defaultCocktailId = '100003' }) {
       });
 
       nodesRef.current = initializedNodes;
-      linksRef.current = data.links || [];
-      setGraphData({ nodes: initializedNodes, links: data.links || [] });
+      linksRef.current = rawLinks;
+      setGraphData({ nodes: initializedNodes, links: rawLinks });
       
       // Set focal node as selected by default
       if (initializedNodes.length > 0) {
         setSelectedNode(initializedNodes[0]);
       }
     } catch (err) {
+      if (err.name === 'AbortError') return;
       setError(err.message || 'Failed to compile network preview');
       nodesRef.current = [];
       linksRef.current = [];
       setGraphData({ nodes: [], links: [] });
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 

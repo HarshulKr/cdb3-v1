@@ -210,7 +210,7 @@ export function Cocktails({ onViewCocktail }) {
       <section className="relative w-full min-h-[440px] h-[58vh] flex items-center overflow-hidden border-b border-zinc-200/20 dark:border-zinc-800/35">
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: "url('/cocktails_background.png')" }}
+          style={{ backgroundImage: "url('/cocktails_background.webp')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
 

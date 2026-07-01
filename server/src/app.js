@@ -1,5 +1,10 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import helmet from 'helmet';
+import compression from 'compression';
+import rateLimit from 'express-rate-limit';
 import normalizeResponse from './middleware/normalizeResponse.js';
 import errorHandler from './middleware/errorHandler.js';
 
@@ -11,10 +16,57 @@ import imagesRouter from './routes/images.js';
 import metaRouter from './routes/meta.js';
 import ingredientsRouter from './routes/ingredients.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 
-// Standard middleware
-app.use(cors());
+// 1. Security Headers (Helmet)
+app.use(helmet({
+  contentSecurityPolicy: false, // Avoid blocking React UI assets and scripts
+  crossOriginEmbedderPolicy: false
+}));
+
+// 2. Response Compression (GZIP)
+app.use(compression());
+
+// 3. Rate Limiter Configuration
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 300, // Limit each IP to 300 requests per windowMs
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    data: null,
+    error: 'Too many requests, please try again later.'
+  }
+});
+app.use(limiter);
+
+// 4. CORS configuration with production whitelist fallback
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps, curl, or same-origin)
+    if (!origin) return callback(null, true);
+    
+    const envOrigins = process.env.ALLOWED_ORIGINS || process.env.CORS_ALLOWED_ORIGINS;
+    const allowedOrigins = envOrigins ? envOrigins.split(',').map(o => o.trim()) : [];
+    
+    const isProd = process.env.NODE_ENV === 'production';
+    const whitelist = isProd && allowedOrigins.length > 0 
+      ? allowedOrigins 
+      : ['http://localhost:5173', 'http://localhost:4000', 'http://localhost:4001'];
+      
+    if (!isProd || whitelist.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true
+};
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Normalization middleware (runs on all JSON responses)
@@ -60,6 +112,20 @@ app.use('/api/meta/nutrition-ranges', (req, res, next) => {
   req.url = '/nutrition-ranges';
   metaRouter(req, res, next);
 });
+
+// Serve static frontend assets in production
+if (process.env.NODE_ENV === 'production') {
+  const clientBuildPath = path.resolve(__dirname, '../../client/dist');
+  app.use(express.static(clientBuildPath));
+  
+  // Serve React app index.html for client-side routes
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next(); // Fall through to standard 404 / error handler
+    }
+    res.sendFile(path.join(clientBuildPath, 'index.html'));
+  });
+}
 
 // Centralized error handler (must be registered last)
 app.use(errorHandler);

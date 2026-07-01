@@ -26,6 +26,7 @@ export function SearchCuration({ onShowPlaceholder }) {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const suggestTimeoutRef = useRef(null);
+  const abortControllerRef = useRef(null);
 
   // Tab 2: Ingredients States
   const [usedInput, setUsedInput] = useState('');
@@ -113,6 +114,13 @@ export function SearchCuration({ onShowPlaceholder }) {
 
   // 3. Search Executer
   const executeSearch = async (targetPage = 1) => {
+    // Cancel any in-flight requests from this component
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setLoading(true);
     setError(null);
     setResults([]);
@@ -121,28 +129,29 @@ export function SearchCuration({ onShowPlaceholder }) {
 
     try {
       let data = [];
+      const opts = { signal: controller.signal };
 
       if (activeTab === 'title') {
-        data = await apiClient.get(`/cocktails/search/title?q=${encodeURIComponent(titleQuery)}`);
+        data = await apiClient.get(`/cocktails/search/title?q=${encodeURIComponent(titleQuery)}`, opts);
       } else if (activeTab === 'ingredient') {
         data = await apiClient.post('/cocktails/search/ingredients', {
           used: usedIngredients,
           notUsed: notUsedIngredients,
           page: targetPage
-        });
+        }, opts);
       } else if (activeTab === 'flavour') {
-        // Will throw 501
-        data = await apiClient.get(`/cocktails/search/flavour-compound?q=${encodeURIComponent(flavourQuery)}`);
+        data = await apiClient.get(`/cocktails/search/flavour-compound?q=${encodeURIComponent(flavourQuery)}`, opts);
       } else if (activeTab === 'nutrition') {
-        // Triggered via Search All
         data = await apiClient.post('/cocktails/search/nutrition-all', {
           energy: nutritionRanges.calories,
           carbohydrates: nutritionRanges.carbohydrates,
           protein: nutritionRanges.protein,
           fat: nutritionRanges.fat,
           page: targetPage
-        });
+        }, opts);
       }
+
+      if (controller.signal.aborted) return;
 
       // Unpack response lists
       let list = [];
@@ -152,20 +161,32 @@ export function SearchCuration({ onShowPlaceholder }) {
         list = data.payload || data.results || data.data || [];
       }
 
+      if (!Array.isArray(list)) {
+        list = [];
+      }
+
       setResults(list);
-      // Determine if there is a next page based on standard pagination limits
       setHasMore(list.length >= 10);
     } catch (err) {
+      if (err.name === 'AbortError') return; // Silently ignore cancelled requests
       setError(err.message || 'An error occurred while executing the search.');
       setResults([]);
       setHasMore(false);
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   // Perform single slider field search
   const handleSingleNutritionSearch = async (field, rangeKey) => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setLoading(true);
     setError(null);
     setResults([]);
@@ -180,8 +201,11 @@ export function SearchCuration({ onShowPlaceholder }) {
           field,
           min: range.min,
           max: range.max
-        }
+        },
+        signal: controller.signal
       });
+
+      if (controller.signal.aborted) return;
 
       let list = [];
       if (Array.isArray(data)) {
@@ -190,12 +214,19 @@ export function SearchCuration({ onShowPlaceholder }) {
         list = data.payload || data.results || data.data || [];
       }
 
+      if (!Array.isArray(list)) {
+        list = [];
+      }
+
       setResults(list);
       setHasMore(list.length >= 10);
     } catch (err) {
+      if (err.name === 'AbortError') return;
       setError(err.message || 'Failed search on single nutrition boundary.');
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 

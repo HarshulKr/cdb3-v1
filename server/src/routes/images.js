@@ -1,11 +1,17 @@
 import express from 'express';
 import axios from 'axios';
+import env from '../config/env.js';
 
 const router = express.Router();
 
 router.get('/:imageId', async (req, res) => {
   const { imageId } = req.params;
-  const baseURL = process.env.COCKTAILDB_API_BASE_URL || 'http://192.168.1.92:7777/cocktaildb';
+
+  if (!/^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9]+)?$/.test(imageId)) {
+    return res.status(400).send('Invalid image identifier');
+  }
+
+  const baseURL = env.COCKTAILDB_API_BASE_URL;
 
   // Format file name and append fallback extension if missing
   let fileName = imageId;

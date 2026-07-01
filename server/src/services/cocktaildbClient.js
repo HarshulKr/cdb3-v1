@@ -1,7 +1,8 @@
 import axios from 'axios';
+import env from '../config/env.js';
 
 const getClient = () => {
-  const baseURL = process.env.COCKTAILDB_API_BASE_URL || 'http://192.168.1.92:7777/cocktaildb';
+  const baseURL = env.COCKTAILDB_API_BASE_URL;
   return axios.create({
     baseURL,
     timeout: 5000,

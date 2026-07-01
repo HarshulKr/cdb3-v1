@@ -148,7 +148,7 @@ export function CocktailDetail({ cocktailRef, onBack }) {
             alt={title}
             className="w-full h-full object-cover"
             onError={(event) => {
-              event.currentTarget.src = '/cocktails_background.png';
+              event.currentTarget.src = '/cocktails_background.webp';
             }}
           />
         </div>
