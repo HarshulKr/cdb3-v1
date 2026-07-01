@@ -197,7 +197,7 @@ export function Ingredients({ onShowPlaceholder }) {
       <section className="relative w-full h-[50vh] min-h-[360px] flex items-center justify-center select-none overflow-hidden border-b border-zinc-200/20 dark:border-zinc-800/35">
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: "url('/ingredients_background.webp')" }}
+          style={{ backgroundImage: "url('/ingredients_background.webp'), url('/ingredients_background.png')" }}
         />
         {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-black/65 backdrop-blur-xs" />

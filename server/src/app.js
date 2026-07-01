@@ -24,7 +24,8 @@ const app = express();
 // 1. Security Headers (Helmet)
 app.use(helmet({
   contentSecurityPolicy: false, // Avoid blocking React UI assets and scripts
-  crossOriginEmbedderPolicy: false
+  crossOriginEmbedderPolicy: false,
+  crossOriginResourcePolicy: false
 }));
 
 // 2. Response Compression (GZIP)

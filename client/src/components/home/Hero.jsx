@@ -7,7 +7,7 @@ export function Hero({ onShowPlaceholder, onExploreCocktails }) {
       {/* Full-bleed background image */}
       <div
         className="absolute inset-0 bg-cover bg-center scale-105 animate-pulse-slow"
-        style={{ backgroundImage: "url('/heropage.webp')" }}
+        style={{ backgroundImage: "url('/heropage.webp'), url('/heropage.jpg')" }}
       />
 
       {/* Scrim dark gradient overlay at the bottom-left */}

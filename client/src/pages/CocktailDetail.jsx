@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { ArrowLeft, Clock, Flame, ListChecks, Martini, Star, Users } from 'lucide-react';
-import { apiClient } from '../lib/apiClient';
+import { apiClient, getImageUrl } from '../lib/apiClient';
 import { useApi } from '../hooks/useApi';
 import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
@@ -41,7 +41,7 @@ const getImage = (cocktail) => {
   const image = cocktail?.Image_URL || cocktail?.image_url || cocktail?.image;
   if (image) return image;
   const imageId = cocktail?.Image_ID || cocktail?.imageId;
-  return imageId ? `/api/images/${imageId}` : '/logo.png';
+  return getImageUrl(imageId);
 };
 
 const getIngredientName = (item) => (

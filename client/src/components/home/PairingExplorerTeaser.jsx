@@ -7,7 +7,7 @@ export function PairingExplorerTeaser({ onShowPlaceholder }) {
       {/* Blurred background bar image */}
       <div
         className="absolute inset-0 bg-cover bg-center blur-md opacity-35 dark:opacity-25 scale-105"
-        style={{ backgroundImage: "url('/heropage.webp')" }}
+        style={{ backgroundImage: "url('/heropage.webp'), url('/heropage.jpg')" }}
       />
 
       {/* Content wrapper */}

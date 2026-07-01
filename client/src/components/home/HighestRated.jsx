@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
-import { apiClient } from '../../lib/apiClient';
+import { apiClient, getImageUrl } from '../../lib/apiClient';
 import { useApi } from '../../hooks/useApi';
 import Carousel from '../ui/Carousel';
 import GlassCard from '../ui/GlassCard';
@@ -53,7 +53,7 @@ export function HighestRated({ onShowPlaceholder }) {
           const title = cocktail.Cocktail_Title || cocktail.name;
           const rating = parseFloat(cocktail.Ratings || cocktail.rating || 0).toFixed(1);
           const imageId = cocktail.Image_ID;
-          const imageUrl = imageId ? `/api/images/${imageId}` : '/logo.png';
+          const imageUrl = getImageUrl(imageId);
           const category = cocktail.Categories || 'Cocktail';
 
           return (

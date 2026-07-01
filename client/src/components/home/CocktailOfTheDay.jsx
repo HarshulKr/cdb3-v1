@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { ArrowRight, Calendar, Clock, Star, ThumbsUp, Tag } from 'lucide-react';
-import { apiClient } from '../../lib/apiClient';
+import { apiClient, getImageUrl } from '../../lib/apiClient';
 import { useApi } from '../../hooks/useApi';
 import GlassCard from '../ui/GlassCard';
 import Button from '../ui/Button';
@@ -66,7 +66,7 @@ export function CocktailOfTheDay({ onViewCocktail }) {
     Image_ID = ''
   } = cocktail;
 
-  const imageUrl = Image_ID ? `/api/images/${Image_ID}` : '/logo.png';
+  const imageUrl = getImageUrl(Image_ID);
   const blurb = Instructions
     ? Instructions.length > 180
       ? `${Instructions.slice(0, 180)}...`

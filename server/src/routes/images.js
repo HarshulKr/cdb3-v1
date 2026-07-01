@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/:imageId', async (req, res) => {
   const { imageId } = req.params;
 
-  if (!/^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9]+)?$/.test(imageId)) {
+  if (imageId.includes('..') || !/^[a-zA-Z0-9_\-\.\/]+$/.test(imageId)) {
     return res.status(400).send('Invalid image identifier');
   }
 

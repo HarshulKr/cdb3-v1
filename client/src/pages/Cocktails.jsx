@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw, Search, SlidersHorizontal, Star } from 'lucide-react';
-import { apiClient } from '../lib/apiClient';
+import { apiClient, getImageUrl } from '../lib/apiClient';
 import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
 import Carousel from '../components/ui/Carousel';
@@ -48,7 +48,7 @@ const getCocktailImage = (cocktail) => {
   }
 
   const imageId = cocktail.Image_ID || cocktail.imageId;
-  return imageId ? `/api/images/${imageId}` : '/logo.png';
+  return getImageUrl(imageId);
 };
 
 function CocktailCard({ cocktail, compact = false, onView }) {
@@ -210,7 +210,7 @@ export function Cocktails({ onViewCocktail }) {
       <section className="relative w-full min-h-[440px] h-[58vh] flex items-center overflow-hidden border-b border-zinc-200/20 dark:border-zinc-800/35">
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: "url('/cocktails_background.webp')" }}
+          style={{ backgroundImage: "url('/cocktails_background.webp'), url('/cocktails_background.png')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
 

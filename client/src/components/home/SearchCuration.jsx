@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Tag, X, Star, ArrowRight, ChevronLeft, ChevronRight, Sliders, AlertCircle } from 'lucide-react';
-import { apiClient } from '../../lib/apiClient';
+import { apiClient, getImageUrl } from '../../lib/apiClient';
 import GlassCard from '../ui/GlassCard';
 import Tabs from '../ui/Tabs';
 import Button from '../ui/Button';
@@ -537,7 +537,7 @@ export function SearchCuration({ onShowPlaceholder }) {
                 const title = cocktail.Cocktail_Title || cocktail.name;
                 const rating = parseFloat(cocktail.Ratings || cocktail.rating || 0).toFixed(1);
                 const imageId = cocktail.Image_ID;
-                const imageUrl = imageId ? `/api/images/${imageId}` : '/logo.png';
+                const imageUrl = getImageUrl(imageId);
                 const category = cocktail.Categories || 'Cocktail';
 
                 return (
