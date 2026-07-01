@@ -6,14 +6,14 @@ import PairingExplorerTeaser from '../components/home/PairingExplorerTeaser';
 import HighestRated from '../components/home/HighestRated';
 import CocktailNetworkPreview from '../components/home/CocktailNetworkPreview';
 
-export function Home({ onShowPlaceholder }) {
+export function Home({ onShowPlaceholder, onExploreCocktails, onViewCocktail }) {
   return (
     <div className="flex flex-col w-full gap-10 md:gap-16 pb-16 animate-fade-in">
-      <Hero onShowPlaceholder={onShowPlaceholder} />
-      <CocktailOfTheDay />
-      <SearchCuration onShowPlaceholder={onShowPlaceholder} />
+      <Hero onShowPlaceholder={onShowPlaceholder} onExploreCocktails={onExploreCocktails} />
+      <CocktailOfTheDay onViewCocktail={onViewCocktail} />
+      <SearchCuration onShowPlaceholder={onViewCocktail} />
       <PairingExplorerTeaser onShowPlaceholder={onShowPlaceholder} />
-      <HighestRated onShowPlaceholder={onShowPlaceholder} />
+      <HighestRated onShowPlaceholder={onViewCocktail} />
       <CocktailNetworkPreview />
     </div>
   );

@@ -1,12 +1,13 @@
 import React, { useCallback } from 'react';
-import { Calendar, Clock, Star, ThumbsUp, Tag } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, Star, ThumbsUp, Tag } from 'lucide-react';
 import { apiClient } from '../../lib/apiClient';
 import { useApi } from '../../hooks/useApi';
 import GlassCard from '../ui/GlassCard';
+import Button from '../ui/Button';
 import Skeleton from '../ui/Skeleton';
 import ErrorState from '../ui/ErrorState';
 
-export function CocktailOfTheDay() {
+export function CocktailOfTheDay({ onViewCocktail }) {
   const fetchCocktail = useCallback(() => apiClient.get('/cocktails/of-the-day'), []);
   const { data: cocktail, loading, error, execute } = useApi(fetchCocktail);
 
@@ -154,6 +155,17 @@ export function CocktailOfTheDay() {
                 <span className="text-xs font-bold text-ink dark:text-zinc-200 truncate">{Ratings} / 5.0</span>
               </div>
             </div>
+          </div>
+
+          <div className="flex justify-start">
+            <Button
+              variant="primary"
+              onClick={() => onViewCocktail(cocktail)}
+              className="py-3 px-7 text-xs uppercase tracking-widest font-bold"
+            >
+              View Recipe
+              <ArrowRight size={14} />
+            </Button>
           </div>
         </div>
       </GlassCard>

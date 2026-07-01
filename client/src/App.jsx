@@ -6,12 +6,28 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import FAQs from './pages/FAQs';
 import Ingredients from './pages/Ingredients';
+import Cocktails from './pages/Cocktails';
+import CocktailDetail from './pages/CocktailDetail';
 import { X, Wrench } from 'lucide-react';
 import Button from './components/ui/Button';
 
 export function App() {
   const [placeholderFeature, setPlaceholderFeature] = useState(null);
   const [currentPage, setCurrentPage] = useState('home');
+  const [selectedCocktail, setSelectedCocktail] = useState(null);
+
+  const openCocktailDetail = (cocktail) => {
+    setSelectedCocktail(cocktail);
+    setCurrentPage('cocktail-detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToPage = (page) => {
+    if (page !== 'cocktail-detail') {
+      setSelectedCocktail(null);
+    }
+    setCurrentPage(page);
+  };
 
   const renderPage = () => {
     switch (currentPage) {
@@ -21,11 +37,26 @@ export function App() {
         return <Contact />;
       case 'faqs':
         return <FAQs />;
+      case 'cocktails':
+        return <Cocktails onViewCocktail={openCocktailDetail} />;
+      case 'cocktail-detail':
+        return (
+          <CocktailDetail
+            cocktailRef={selectedCocktail}
+            onBack={() => navigateToPage('cocktails')}
+          />
+        );
       case 'ingredients':
-        return <Ingredients onShowPlaceholder={(name) => setPlaceholderFeature(name)} />;
+        return <Ingredients onShowPlaceholder={openCocktailDetail} />;
       case 'home':
       default:
-        return <Home onShowPlaceholder={(name) => setPlaceholderFeature(name)} />;
+        return (
+          <Home
+            onShowPlaceholder={(name) => setPlaceholderFeature(name)}
+            onExploreCocktails={() => navigateToPage('cocktails')}
+            onViewCocktail={openCocktailDetail}
+          />
+        );
     }
   };
 
@@ -34,7 +65,7 @@ export function App() {
       {/* Persistent floating pill header */}
       <Navbar 
         currentPage={currentPage} 
-        onNavigate={setCurrentPage} 
+        onNavigate={navigateToPage} 
         onShowPlaceholder={(name) => setPlaceholderFeature(name)} 
       />
 

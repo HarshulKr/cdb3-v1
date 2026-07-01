@@ -1,7 +1,7 @@
 import React from 'react';
 import Button from '../ui/Button';
 
-export function Hero({ onShowPlaceholder }) {
+export function Hero({ onShowPlaceholder, onExploreCocktails }) {
   return (
     <div className="relative w-full h-[85vh] min-h-[500px] md:h-screen flex items-center justify-start overflow-hidden select-none">
       {/* Full-bleed background image */}
@@ -26,7 +26,7 @@ export function Hero({ onShowPlaceholder }) {
         <div className="flex flex-wrap gap-4 mt-3">
           <Button
             variant="primary"
-            onClick={() => onShowPlaceholder('Explore Cocktails')}
+            onClick={onExploreCocktails}
             className="py-3 px-8 text-xs sm:text-sm uppercase tracking-widest font-bold"
           >
             Explore Cocktails
