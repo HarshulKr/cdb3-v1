@@ -73,7 +73,7 @@ function CocktailCard({ cocktail, compact = false, onView }) {
             loading="lazy"
             className="w-full h-full object-cover"
             onError={(event) => {
-              event.currentTarget.src = '/logo.png';
+              event.currentTarget.src = publicAsset('/logo.png');
             }}
           />
 

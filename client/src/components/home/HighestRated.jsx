@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
 import { apiClient, getImageUrl } from '../../lib/apiClient';
+import { publicAsset } from '../../lib/publicAsset';
 import { useApi } from '../../hooks/useApi';
 import Carousel from '../ui/Carousel';
 import GlassCard from '../ui/GlassCard';
@@ -69,7 +70,7 @@ export function HighestRated({ onShowPlaceholder }) {
                   loading="lazy"
                   className="w-full h-full object-cover"
                   onError={(e) => {
-                    e.target.src = '/logo.png';
+                    e.target.src = publicAsset('/logo.png');
                   }}
                 />
 

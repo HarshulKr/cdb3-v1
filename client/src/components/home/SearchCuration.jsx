@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Tag, X, Star, ArrowRight, ChevronLeft, ChevronRight, Sliders, AlertCircle } from 'lucide-react';
 import { apiClient, getImageUrl } from '../../lib/apiClient';
+import { publicAsset } from '../../lib/publicAsset';
 import GlassCard from '../ui/GlassCard';
 import Tabs from '../ui/Tabs';
 import Button from '../ui/Button';
@@ -552,7 +553,7 @@ export function SearchCuration({ onShowPlaceholder }) {
                         loading="lazy"
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                          e.target.src = '/logo.png';
+                          e.target.src = publicAsset('/logo.png');
                         }}
                       />
                       <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-yellow-400 text-[9px] font-bold flex items-center gap-0.5">

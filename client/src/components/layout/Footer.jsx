@@ -7,8 +7,9 @@ import {
   Globe,
   BookOpen
 } from 'lucide-react';
+import { publicAsset } from '../../lib/publicAsset';
 
-export function Footer() {
+export function Footer({ onNavigate }) {
   const socialLinks = [
     { icon: <GraduationCap size={18} />, url: 'https://scholar.google.com/citations?user=qyth_0QAAAAJ', label: 'Google Scholar' },
     { icon: <Briefcase size={18} />, url: 'https://linkedin.com/in/ganeshbagler', label: 'LinkedIn' },
@@ -24,7 +25,7 @@ export function Footer() {
         
         {/* Top: Logo & Branding */}
         <div className="flex flex-col sm:flex-row items-center gap-3 select-none">
-          <img src="/cosylab_logo.png" alt="CoSyLab Logo" className="h-10 w-auto object-contain brightness-0 invert" />
+          <img src={publicAsset('/cosylab_logo.png')} alt="CoSyLab Logo" className="h-10 w-auto object-contain brightness-0 invert" />
           <div className="h-6 w-[1px] bg-zinc-800 hidden sm:block" />
           <span className="text-zinc-200 font-bold tracking-wider uppercase text-xs">
             Complex Systems Lab

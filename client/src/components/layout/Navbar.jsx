@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 import useTheme from '../../hooks/useTheme';
+import { publicAsset } from '../../lib/publicAsset';
 
 export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
   const { toggleTheme, isDark } = useTheme();
@@ -37,6 +38,7 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
     if (labelLower === 'faqs') return currentPage === 'faqs';
     if (labelLower === 'cocktails') return currentPage === 'cocktails';
     if (labelLower === 'ingredients') return currentPage === 'ingredients';
+    if (labelLower === 'flavour compounds') return currentPage === 'flavors';
     if (labelLower === 'home') return currentPage === 'home';
     return false;
   };
@@ -71,6 +73,14 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
     if (labelLower === 'ingredients') {
       e.preventDefault();
       onNavigate('ingredients');
+      setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (labelLower === 'flavour compounds') {
+      e.preventDefault();
+      onNavigate('flavors');
       setIsOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -146,7 +156,7 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
           }}
           className="flex items-center gap-2 outline-none select-none shrink-0"
         >
-          <img src="/logo.png" alt="CocktailFlavourDB Logo" className="w-8 h-8 object-contain" />
+          <img src={publicAsset('/logo.png')} alt="CocktailFlavourDB Logo" className="w-8 h-8 object-contain" />
           <span className="font-extrabold text-base md:text-lg tracking-tight text-ink dark:text-zinc-100">
             CocktailFlavourDB
           </span>

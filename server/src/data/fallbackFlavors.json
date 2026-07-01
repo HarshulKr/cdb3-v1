@@ -1,0 +1,153 @@
+[
+  {
+    "pubchem_id": 223118,
+    "common_name": "Limonene",
+    "molecular_weight": 136.24,
+    "flavor_profile": ["citrus", "orange", "lemon", "herbal"],
+    "cocktails": [
+      { "id": 100001, "name": "Pineapple Hurricane" },
+      { "id": 100004, "name": "Green Apple Martini" },
+      { "id": 100010, "name": "Margarita" },
+      { "id": 100012, "name": "Mojito" }
+    ],
+    "ingredients": [
+      { "id": 0, "name": "lime juice" },
+      { "id": 2, "name": "lemon juice" },
+      { "id": 3, "name": "orange juice" }
+    ]
+  },
+  {
+    "pubchem_id": 638011,
+    "common_name": "Citral",
+    "molecular_weight": 152.23,
+    "flavor_profile": ["lemon", "sweet", "citrus"],
+    "cocktails": [
+      { "id": 100004, "name": "Green Apple Martini" },
+      { "id": 100010, "name": "Margarita" },
+      { "id": 100015, "name": "Lemon Drop" }
+    ],
+    "ingredients": [
+      { "id": 2, "name": "lemon juice" },
+      { "id": 8, "name": "lemon" }
+    ]
+  },
+  {
+    "pubchem_id": 8857,
+    "common_name": "Ethyl acetate",
+    "molecular_weight": 88.11,
+    "flavor_profile": ["sweet", "fruity", "solvent", "pineapple"],
+    "cocktails": [
+      { "id": 100001, "name": "Pineapple Hurricane" },
+      { "id": 100008, "name": "Mai Tai" },
+      { "id": 100012, "name": "Mojito" }
+    ],
+    "ingredients": [
+      { "id": 1, "name": "vodka" },
+      { "id": 4, "name": "gin" },
+      { "id": 5, "name": "rum" }
+    ]
+  },
+  {
+    "pubchem_id": 31276,
+    "common_name": "Isoamyl acetate",
+    "molecular_weight": 130.19,
+    "flavor_profile": ["banana", "sweet", "fruity", "pear"],
+    "cocktails": [
+      { "id": 100021, "name": "Banana Daiquiri" },
+      { "id": 100022, "name": "Yellow Bird" }
+    ],
+    "ingredients": [
+      { "id": 31, "name": "banana liqueur" },
+      { "id": 5, "name": "rum" }
+    ]
+  },
+  {
+    "pubchem_id": 240,
+    "common_name": "Benzaldehyde",
+    "molecular_weight": 106.12,
+    "flavor_profile": ["almond", "cherry", "sweet", "woody"],
+    "cocktails": [
+      { "id": 100030, "name": "Amaretto Sour" },
+      { "id": 100032, "name": "Cherry Bomb" }
+    ],
+    "ingredients": [
+      { "id": 25, "name": "amaretto" },
+      { "id": 42, "name": "cherry brandy" }
+    ]
+  },
+  {
+    "pubchem_id": 3314,
+    "common_name": "Eugenol",
+    "molecular_weight": 164.20,
+    "flavor_profile": ["spicy", "clove", "sweet", "woody"],
+    "cocktails": [
+      { "id": 100001, "name": "Pineapple Hurricane" },
+      { "id": 100008, "name": "Mai Tai" },
+      { "id": 100045, "name": "Old Fashioned" }
+    ],
+    "ingredients": [
+      { "id": 18, "name": "angostura bitters" },
+      { "id": 55, "name": "spiced rum" }
+    ]
+  },
+  {
+    "pubchem_id": 1254,
+    "common_name": "Menthol",
+    "molecular_weight": 156.27,
+    "flavor_profile": ["minty", "cooling", "fresh", "peppermint"],
+    "cocktails": [
+      { "id": 100012, "name": "Mojito" },
+      { "id": 100050, "name": "Mint Julep" },
+      { "id": 100052, "name": "Grasshopper" }
+    ],
+    "ingredients": [
+      { "id": 12, "name": "mint leaves" },
+      { "id": 61, "name": "creme de menthe" }
+    ]
+  },
+  {
+    "pubchem_id": 1183,
+    "common_name": "Vanillin",
+    "molecular_weight": 152.15,
+    "flavor_profile": ["vanilla", "sweet", "creamy", "warm"],
+    "cocktails": [
+      { "id": 100045, "name": "Old Fashioned" },
+      { "id": 100060, "name": "White Russian" },
+      { "id": 100062, "name": "Irish Coffee" }
+    ],
+    "ingredients": [
+      { "id": 20, "name": "bourbon" },
+      { "id": 22, "name": "kahlua" },
+      { "id": 70, "name": "vanilla extract" }
+    ]
+  },
+  {
+    "pubchem_id": 6549,
+    "common_name": "Linalool",
+    "molecular_weight": 154.25,
+    "flavor_profile": ["floral", "sweet", "woody", "citrus"],
+    "cocktails": [
+      { "id": 100002, "name": "Lychee Martini" },
+      { "id": 100070, "name": "Aviation" },
+      { "id": 100072, "name": "Tom Collins" }
+    ],
+    "ingredients": [
+      { "id": 4, "name": "gin" },
+      { "id": 75, "name": "maraschino liqueur" }
+    ]
+  },
+  {
+    "pubchem_id": 9890,
+    "common_name": "Alpha-Pinene",
+    "molecular_weight": 136.24,
+    "flavor_profile": ["pine", "woody", "fresh", "terpene"],
+    "cocktails": [
+      { "id": 100072, "name": "Tom Collins" },
+      { "id": 100075, "name": "Negroni" }
+    ],
+    "ingredients": [
+      { "id": 4, "name": "gin" },
+      { "id": 80, "name": "juniper berry extract" }
+    ]
+  }
+]

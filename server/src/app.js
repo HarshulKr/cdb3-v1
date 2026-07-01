@@ -15,6 +15,7 @@ import networkRouter from './routes/network.js';
 import imagesRouter from './routes/images.js';
 import metaRouter from './routes/meta.js';
 import ingredientsRouter from './routes/ingredients.js';
+import flavorsRouter from './routes/flavors.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -107,6 +108,9 @@ app.use('/api', metaRouter);
 
 // 10. Ingredients routing (/api/ingredients/frequency, /api/ingredients/search)
 app.use('/api/ingredients', ingredientsRouter);
+
+// 11. Flavors routing (/api/flavors/search, /api/flavors/:pubchemId/cocktails, /api/flavors/:pubchemId/ingredients)
+app.use('/api/flavors', flavorsRouter);
 
 // 9. Nutrition range metadata routing (/api/meta/nutrition-ranges -> metaRouter's /nutrition-ranges)
 app.use('/api/meta/nutrition-ranges', (req, res, next) => {

@@ -8,6 +8,7 @@ import FAQs from './pages/FAQs';
 import Ingredients from './pages/Ingredients';
 import Cocktails from './pages/Cocktails';
 import CocktailDetail from './pages/CocktailDetail';
+import Flavors from './pages/Flavors';
 import { X, Wrench } from 'lucide-react';
 import Button from './components/ui/Button';
 
@@ -48,6 +49,8 @@ export function App() {
         );
       case 'ingredients':
         return <Ingredients onShowPlaceholder={openCocktailDetail} />;
+      case 'flavors':
+        return <Flavors onShowPlaceholder={openCocktailDetail} />;
       case 'home':
       default:
         return (

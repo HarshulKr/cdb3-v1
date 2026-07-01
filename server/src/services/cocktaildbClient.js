@@ -19,7 +19,11 @@ export const cocktaildbClient = {
       const response = await client.get(url, config);
       return response.data;
     } catch (error) {
-      console.error(`Upstream API GET error on ${url}:`, error.message);
+      if (error.response?.status === 404) {
+        console.warn(`Upstream API GET returned 404 on ${url}`);
+      } else {
+        console.error(`Upstream API GET error on ${url}:`, error.message);
+      }
       throw error;
     }
   },
@@ -30,7 +34,11 @@ export const cocktaildbClient = {
       const response = await client.post(url, data, config);
       return response.data;
     } catch (error) {
-      console.error(`Upstream API POST error on ${url}:`, error.message);
+      if (error.response?.status === 404) {
+        console.warn(`Upstream API POST returned 404 on ${url}`);
+      } else {
+        console.error(`Upstream API POST error on ${url}:`, error.message);
+      }
       throw error;
     }
   }

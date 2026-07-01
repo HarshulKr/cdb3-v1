@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import { ArrowRight, Calendar, Clock, Star, ThumbsUp, Tag } from 'lucide-react';
 import { apiClient, getImageUrl } from '../../lib/apiClient';
+import { publicAsset } from '../../lib/publicAsset';
 import { useApi } from '../../hooks/useApi';
 import GlassCard from '../ui/GlassCard';
 import Button from '../ui/Button';
@@ -93,7 +94,7 @@ export function CocktailOfTheDay({ onViewCocktail }) {
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
             onError={(e) => {
-              e.target.src = '/logo.png';
+              e.target.src = publicAsset('/logo.png');
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />

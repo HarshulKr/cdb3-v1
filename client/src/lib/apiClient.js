@@ -67,7 +67,9 @@ export const apiClient = {
 
       return result.data;
     } catch (error) {
-      console.error(`API client request error on ${endpoint}:`, error.message);
+      if (error.name !== 'AbortError') {
+        console.error(`API client request error on ${endpoint}:`, error.message);
+      }
       throw error;
     }
   },
