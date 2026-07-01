@@ -1,6 +1,6 @@
-# Deployment Instructions: CocktailDB (cdb3)
+# Deployment Instructions: CocktailFlavourDB (cdb3)
 
-This repository contains the hardened, production-ready version of the CocktailDB application. It is structured as a unified monorepo containing a React + Vite frontend (`client`) and an Express.js Backend-for-Frontend (BFF) proxy (`server`).
+This repository contains the hardened, production-ready version of the CocktailFlavourDB application. It is structured as a unified monorepo containing a React + Vite frontend (`client`) and an Express.js Backend-for-Frontend (BFF) proxy (`server`).
 
 In production, the Express backend serves both the `/api` routes and the compiled static frontend assets.
 

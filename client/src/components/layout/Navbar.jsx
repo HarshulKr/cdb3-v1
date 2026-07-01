@@ -146,9 +146,9 @@ export function Navbar({ currentPage, onNavigate, onShowPlaceholder }) {
           }}
           className="flex items-center gap-2 outline-none select-none shrink-0"
         >
-          <img src="/logo.png" alt="CocktailDB Logo" className="w-8 h-8 object-contain" />
+          <img src="/logo.png" alt="CocktailFlavourDB Logo" className="w-8 h-8 object-contain" />
           <span className="font-extrabold text-base md:text-lg tracking-tight text-ink dark:text-zinc-100">
-            CocktailDB
+            CocktailFlavourDB
           </span>
         </a>
 
