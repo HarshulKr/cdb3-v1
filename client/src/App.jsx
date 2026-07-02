@@ -9,6 +9,7 @@ import Ingredients from './pages/Ingredients';
 import Cocktails from './pages/Cocktails';
 import CocktailDetail from './pages/CocktailDetail';
 import Flavors from './pages/Flavors';
+import FlavorDetail from './pages/FlavorDetail';
 import { X, Wrench } from 'lucide-react';
 import Button from './components/ui/Button';
 
@@ -16,6 +17,7 @@ export function App() {
   const [placeholderFeature, setPlaceholderFeature] = useState(null);
   const [currentPage, setCurrentPage] = useState('home');
   const [selectedCocktail, setSelectedCocktail] = useState(null);
+  const [selectedFlavor, setSelectedFlavor] = useState(null);
 
   const openCocktailDetail = (cocktail) => {
     setSelectedCocktail(cocktail);
@@ -23,9 +25,18 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openFlavorDetail = (flavor) => {
+    setSelectedFlavor(flavor);
+    setCurrentPage('flavor-detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateToPage = (page) => {
     if (page !== 'cocktail-detail') {
       setSelectedCocktail(null);
+    }
+    if (page !== 'flavor-detail') {
+      setSelectedFlavor(null);
     }
     setCurrentPage(page);
   };
@@ -50,7 +61,15 @@ export function App() {
       case 'ingredients':
         return <Ingredients onShowPlaceholder={openCocktailDetail} />;
       case 'flavors':
-        return <Flavors onShowPlaceholder={openCocktailDetail} />;
+        return <Flavors onViewFlavor={openFlavorDetail} />;
+      case 'flavor-detail':
+        return (
+          <FlavorDetail
+            flavorRef={selectedFlavor}
+            onBack={() => navigateToPage('flavors')}
+            onViewCocktail={openCocktailDetail}
+          />
+        );
       case 'home':
       default:
         return (

@@ -8,7 +8,7 @@ import Skeleton, { CardSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
 
-export function Flavors({ onShowPlaceholder }) {
+export function Flavors({ onViewFlavor }) {
   // 1. Search and Filtering States
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
@@ -18,16 +18,7 @@ export function Flavors({ onShowPlaceholder }) {
   const [searchTotalResults, setSearchTotalResults] = useState(0);
   const [searchTotalPages, setSearchTotalPages] = useState(1);
 
-  // 2. Unified Modal States
-  const [selectedCompound, setSelectedCompound] = useState(null);
-  const [activeTab, setActiveTab] = useState('cocktails'); // 'cocktails' or 'ingredients'
-  const [modalCocktails, setModalCocktails] = useState([]);
-  const [modalIngredients, setModalIngredients] = useState([]);
-  const [modalLoading, setModalLoading] = useState(false);
-  const [modalError, setModalError] = useState(null);
-
   const searchAbortRef = useRef(null);
-  const modalAbortRef = useRef(null);
 
   // Flavor Search Executor
   const executeSearch = useCallback(async (targetPage = 1, queryOverride = searchQuery) => {
@@ -77,64 +68,7 @@ export function Flavors({ onShowPlaceholder }) {
         searchAbortRef.current.abort();
       }
     };
-  }, []);
-
-  // Fetch both cocktails and ingredients for the details modal
-  const fetchCompoundDetails = async (compound) => {
-    if (modalAbortRef.current) {
-      modalAbortRef.current.abort();
-    }
-    const controller = new AbortController();
-    modalAbortRef.current = controller;
-
-    setModalLoading(true);
-    setModalError(null);
-    setModalCocktails([]);
-    setModalIngredients([]);
-
-    try {
-      // Fetch associated cocktails
-      const cocktailsPromise = apiClient.request(`/flavors/${compound.pubchem_id}/cocktails`, {
-        params: { page: 1, page_size: 50 },
-        signal: controller.signal
-      });
-
-      // Fetch associated ingredients
-      const ingredientsPromise = apiClient.request(`/flavors/${compound.pubchem_id}/ingredients`, {
-        params: { page: 1, page_size: 50 },
-        signal: controller.signal
-      });
-
-      const [cocktailsData, ingredientsData] = await Promise.all([cocktailsPromise, ingredientsPromise]);
-
-      const cData = cocktailsData?.data || cocktailsData || {};
-      const iData = ingredientsData?.data || ingredientsData || {};
-
-      setModalCocktails(Array.isArray(cData.results) ? cData.results : []);
-      setModalIngredients(Array.isArray(iData.results) ? iData.results : []);
-    } catch (err) {
-      if (err.name !== 'AbortError') {
-        setModalError(err.message || 'Failed to load compound profile details.');
-      }
-    } finally {
-      if (!controller.signal.aborted) {
-        setModalLoading(false);
-      }
-    }
-  };
-
-  const handleOpenModal = (compound) => {
-    setSelectedCompound(compound);
-    setActiveTab('cocktails');
-    fetchCompoundDetails(compound);
-  };
-
-  const handleCloseModal = () => {
-    if (modalAbortRef.current) {
-      modalAbortRef.current.abort();
-    }
-    setSelectedCompound(null);
-  };
+  }, [executeSearch]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -272,7 +206,7 @@ export function Flavors({ onShowPlaceholder }) {
                       <div className="mt-5 w-full">
                         <button
                           type="button"
-                          onClick={() => handleOpenModal(compound)}
+                          onClick={() => onViewFlavor(compound)}
                           className="w-full py-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800/40 dark:hover:bg-zinc-800 border border-zinc-200/40 dark:border-zinc-700/40 text-xs font-bold text-zinc-500 dark:text-zinc-400 hover:text-accent-coral dark:hover:text-white transition-all tracking-wider"
                         >
                           View more
@@ -311,120 +245,6 @@ export function Flavors({ onShowPlaceholder }) {
           )}
         </div>
       </section>
-
-      {/* 3. UNIFIED DETAILS MODAL */}
-      {selectedCompound && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <div className="glass-card max-w-lg w-full p-6 relative border border-white/50 dark:border-zinc-800/80 shadow-2xl flex flex-col gap-4">
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={handleCloseModal}
-              className="absolute top-4 right-4 text-ink hover:text-accent-coral dark:text-zinc-400 dark:hover:text-white transition-all focus:outline-none"
-              aria-label="Close details"
-            >
-              <X size={18} />
-            </button>
-
-            {/* Modal Heading */}
-            <div className="space-y-1 text-left select-none">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-accent-coral">
-                Compound Profile
-              </span>
-              <h3 className="text-lg font-extrabold text-ink dark:text-zinc-200">
-                {selectedCompound.common_name}
-              </h3>
-              {/* Profile Details Tag list */}
-              {selectedCompound.flavor_profile && selectedCompound.flavor_profile.length > 0 && (
-                <div className="flex flex-wrap gap-1 mt-1.5">
-                  {selectedCompound.flavor_profile.map((p, idx) => (
-                    <span
-                      key={idx}
-                      className="text-[9px] font-bold px-2 py-0.5 rounded bg-zinc-150 dark:bg-zinc-850/50 text-zinc-500 dark:text-zinc-400 uppercase tracking-wide border border-zinc-200/10 dark:border-zinc-850/50"
-                    >
-                      {p}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Modal Navigation Tabs */}
-            <div className="flex border-b border-zinc-200/10 dark:border-zinc-800/35">
-              <button
-                type="button"
-                onClick={() => setActiveTab('cocktails')}
-                className={`py-2 px-4 text-xs font-bold transition-all border-b-2 outline-none -mb-[2px] ${
-                  activeTab === 'cocktails'
-                    ? 'border-accent-coral text-accent-coral'
-                    : 'border-transparent text-zinc-400 hover:text-zinc-200'
-                }`}
-              >
-                Associated Cocktails ({modalCocktails.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('ingredients')}
-                className={`py-2 px-4 text-xs font-bold transition-all border-b-2 outline-none -mb-[2px] ${
-                  activeTab === 'ingredients'
-                    ? 'border-accent-coral text-accent-coral'
-                    : 'border-transparent text-zinc-400 hover:text-zinc-200'
-                }`}
-              >
-                Associated Ingredients ({modalIngredients.length})
-              </button>
-            </div>
-
-            {/* Modal List Viewport */}
-            <div className="min-h-[220px] max-h-[300px] overflow-y-auto pr-1 border border-zinc-200/10 dark:border-zinc-800/20 rounded-xl bg-zinc-100/30 dark:bg-zinc-950/20">
-              {modalLoading ? (
-                <div className="flex flex-col items-center justify-center py-16 gap-3">
-                  <RefreshCw size={24} className="text-accent-coral animate-spin" />
-                  <span className="text-xs text-zinc-400">Loading details...</span>
-                </div>
-              ) : modalError ? (
-                <div className="py-8">
-                  <ErrorState message={modalError} onRetry={() => fetchCompoundDetails(selectedCompound)} />
-                </div>
-              ) : (activeTab === 'cocktails' ? modalCocktails : modalIngredients).length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <HelpCircle size={28} className="text-zinc-400 mb-2 animate-pulse" />
-                  <span className="text-xs font-bold text-zinc-400">No associated data found</span>
-                </div>
-              ) : (
-                <div className="divide-y divide-zinc-200/10 dark:divide-zinc-800/20">
-                  {(activeTab === 'cocktails' ? modalCocktails : modalIngredients).map((item, idx) => (
-                    <div
-                      key={item.id || idx}
-                      className="p-3 flex items-center justify-between hover:bg-zinc-100/50 dark:hover:bg-zinc-900/30 transition-all group"
-                    >
-                      <span className="text-xs font-bold text-ink dark:text-zinc-300 capitalize">
-                        {item.name || 'Unnamed item'}
-                      </span>
-                      {activeTab === 'cocktails' && onShowPlaceholder && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleCloseModal();
-                            onShowPlaceholder({
-                              Cocktail_ID: item.id,
-                              Cocktail_Name: item.name
-                            });
-                          }}
-                          className="p-1 px-2.5 rounded-md hover:bg-accent-coral/10 hover:text-accent-coral text-[10px] font-bold border border-transparent hover:border-accent-coral/20 transition-all text-zinc-400 flex items-center gap-1"
-                        >
-                          View Recipe
-                          <ArrowRight size={10} className="group-hover:translate-x-0.5 transition-transform" />
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
